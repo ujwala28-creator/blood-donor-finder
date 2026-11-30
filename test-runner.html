@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LifeLink QA Runner</title></head><body><pre id="out">RUNNING</pre><iframe id="app" src="index.html" style="width:1440px;height:1200px;border:0"></iframe><script>
+(async()=>{const frame=document.getElementById('app');await new Promise(r=>frame.addEventListener('load',r,{once:true}));const w=frame.contentWindow,d=frame.contentDocument;let pass=0,fail=0;const rows=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));function test(n,fn){try{const v=fn();if(v===false)throw Error('Assertion returned false');rows.push('PASS '+n);pass++}catch(e){rows.push('FAIL '+n+' — '+e.message);fail++}}function click(id){d.getElementById(id).click()}function val(id,v){const e=d.getElementById(id);e.value=v;e.dispatchEvent(new w.Event('change',{bubbles:true}))}function openForm(id){click(id);return d.querySelector('#modalContent form')}
+await wait(150);
+test('01 Landing page title is LifeLink',()=>d.title.includes('LifeLink'));
+test('02 Hero heading is rendered',()=>d.querySelector('h1')?.textContent.includes('lifeline'));
+test('03 Donor directory renders sample cards',()=>d.querySelectorAll('.donor-card').length===8);
+test('04 Initial result count is 8',()=>d.getElementById('resultCount').textContent.includes('8'));
+val('bloodGroup','O+');test('05 Blood group filter returns O+ donor',()=>d.querySelectorAll('.donor-card').length===1&&d.querySelector('.blood-pill').textContent==='O+');
+val('bloodGroup','');val('city','Bengaluru');test('06 City filter returns Bengaluru donors',()=>d.querySelectorAll('.donor-card').length===5);
+val('city','');val('availability','Available');test('07 Availability filter excludes unavailable donors',()=>d.querySelectorAll('.donor-card').length===6&&!Array.from(d.querySelectorAll('.status')).some(x=>x.textContent.includes('Unavailable')));
+val('bloodGroup','AB-');val('city','Kolar');test('08 Combined filters produce empty state',()=>d.querySelectorAll('.donor-card').length===0&&d.querySelector('.empty'));
+val('bloodGroup','');val('city','');val('availability','');test('09 Clearing filters restores all donors',()=>d.querySelectorAll('.donor-card').length===8);
+click('openRegister');test('10 Donor registration modal opens',()=>d.querySelector('#modalContent h2')?.textContent.includes('Become a donor'));
+let f=d.querySelector('#donorForm');test('11 Donor form has required fields',()=>f.querySelectorAll('[required]').length===4);
+f.querySelector('[name=name]').value='Test Donor';f.querySelector('[name=bloodGroup]').value='B+';f.querySelector('[name=city]').value='Bengaluru';f.querySelector('[name=phone]').value='9876543210';f.requestSubmit();await wait(50);test('12 Donor registration saves to localStorage',()=>JSON.parse(w.localStorage.getItem('lifelink_donors')||'[]').length===1);
+test('13 Donor form closes after submission',()=>!d.getElementById('modalBackdrop').classList.contains('show'));
+click('openEmergency');test('14 Emergency request modal opens',()=>d.querySelector('#modalContent h2')?.textContent.includes('Tell the community'));
+f=d.querySelector('#requestForm');test('15 Emergency form includes hospital and units',()=>!!f.querySelector('[name=hospital]')&&!!f.querySelector('[name=units]'));
+f.querySelector('[name=name]').value='Patient Contact';f.querySelector('[name=bloodGroup]').value='O-';f.querySelector('[name=city]').value='Kolar';f.querySelector('[name=hospital]').value='Demo Hospital';f.querySelector('[name=units]').value='2';f.requestSubmit();await wait(50);test('16 Emergency request saves to localStorage',()=>JSON.parse(w.localStorage.getItem('lifelink_requests')||'[]').length===1);
+click('openRegister');click('closeModal');test('17 Close button dismisses modal',()=>!d.getElementById('modalBackdrop').classList.contains('show'));
+click('openRegister');d.getElementById('modalBackdrop').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));test('18 Backdrop click dismisses modal',()=>!d.getElementById('modalBackdrop').classList.contains('show'));
+val('bloodGroup','O+');d.querySelector('.contact-btn').click();test('19 Contact action shows demo privacy notice',()=>d.getElementById('toast').textContent.includes('Sample profile only'));
+test('20 Safety section explains hospital/blood bank coordination',()=>d.getElementById('safety').textContent.includes('licensed blood bank'));
+const result=`TEST RESULTS: ${pass}/20 PASSED, ${fail}/20 FAILED\n\n`+rows.join('\n');document.getElementById('out').textContent=result;document.body.dataset.result=fail===0?'PASS':'FAIL';})();
+</script></body></html>

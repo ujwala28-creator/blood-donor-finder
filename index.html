@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a71930"><title>LifeLink — Blood Donor Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">✚</span><span>Life<span>Link</span></span></a>
+<nav><a href="#find">Find donors</a><a href="#how">How it works</a><a href="#safety">Safety</a></nav>
+<div class="nav-actions"><button class="btn btn-quiet" id="openRegister">Become a donor</button><button class="btn btn-dark" id="openEmergency">Request blood <span>↗</span></button></div>
+<button class="menu" id="menuBtn" aria-label="Open menu">☰</button></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> EVERY DONATION CAN SAVE A LIFE</div>
+<h1>Someone out there<br>can be your <em>lifeline.</em></h1><p class="hero-text">Find verified blood donors around your city. Connect with people who are ready to help when every minute matters.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#find">Find a donor <span>→</span></a><button class="btn btn-outline" id="heroRegister">I want to donate</button></div>
+<div class="trust-row"><div class="avatar-stack"><i>R</i><i>A</i><i>S</i><i>+</i></div><span><b>Be someone's reason to smile.</b><br>Join a community that shows up.</span></div></div>
+<div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="heart">♥</div><div class="float-card card-top"><span class="mini-icon">✚</span><div><b>Urgent request</b><small>Help is closer than you think</small></div><span class="live-dot"></span></div><div class="float-card card-bottom"><span class="check">✓</span><div><b>Donor available</b><small>Ready to make a difference</small></div></div><div class="art-caption">GIVE BLOOD. GIVE HOPE.</div></div></section>
+<section class="search-panel" id="find"><div class="search-heading"><div><span class="section-kicker">DONOR DIRECTORY</span><h2>Find a donor near you</h2><p>Choose a blood group and city to see matching donors.</p></div><span class="demo-badge">DEMO DIRECTORY</span></div>
+<div class="filters"><label>Blood group<select id="bloodGroup"><option value="">All blood groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>City<input id="city" placeholder="e.g. Bengaluru" list="cities"><datalist id="cities"><option>Bengaluru</option><option>Mysuru</option><option>Kolar</option><option>Chikkamagaluru</option><option>Chennai</option><option>Hyderabad</option></datalist></label><label>Availability<select id="availability"><option value="">Any status</option><option value="Available">Available now</option><option value="Unavailable">Unavailable</option></select></label><button class="btn btn-primary search-btn" id="searchBtn">Search donors <span>⌕</span></button></div>
+<div class="results-meta"><span id="resultCount">6 donors found</span><span>Sample profiles · not real contacts</span></div><div class="donor-grid" id="donorGrid"></div>
+</section>
+<section class="emergency-strip"><div class="emergency-symbol">!</div><div><span class="section-kicker light">NEED BLOOD URGENTLY?</span><h2>Time matters. Let the community know.</h2><p>Post an emergency request with the blood group, hospital and city.</p></div><button class="btn btn-white" id="stripEmergency">Create emergency request <span>→</span></button></section>
+<section class="how" id="how"><div class="section-kicker">SIMPLE. HUMAN. QUICK.</div><h2>Help is just three steps away.</h2><div class="steps"><article><span>01</span><div class="step-icon">⌕</div><h3>Search nearby</h3><p>Filter donors by blood group, city and current availability.</p></article><article><span>02</span><div class="step-icon">♡</div><h3>Connect safely</h3><p>Review a donor's profile and use the platform's contact flow.</p></article><article><span>03</span><div class="step-icon">✚</div><h3>Make a difference</h3><p>Coordinate with the donor and hospital to help someone in need.</p></article></div></section>
+<section class="safety" id="safety"><div><div class="section-kicker">CARE WITH CONFIDENCE</div><h2>Built around people<br>and their safety.</h2></div><div class="safety-points"><p><b>✓</b> Donors should confirm eligibility with a qualified medical professional.</p><p><b>✓</b> Never share sensitive medical or identity information publicly.</p><p><b>✓</b> Always coordinate donation through a licensed blood bank or hospital.</p><p><b>✓</b> In an emergency, contact the hospital and local emergency services directly.</p></div></section>
+<section class="join"><div><span class="section-kicker light">BE THE REASON SOMEONE GETS ANOTHER TOMORROW</span><h2>Your one small act<br>can mean everything.</h2></div><button class="btn btn-white" id="joinRegister">Register as a donor <span>→</span></button></section>
+</main><footer><a class="brand" href="#"><span class="brand-mark">✚</span><span>Life<span>Link</span></span></a><p>Connecting generous hearts with people who need help.</p><small>© 2026 LifeLink · Student project demo. Not an emergency medical service.</small></footer>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true"><button class="close" id="closeModal" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+<div class="toast" id="toast"></div><script src="app.js"></script></body></html>
